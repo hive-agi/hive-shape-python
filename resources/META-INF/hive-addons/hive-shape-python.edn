@@ -1,0 +1,12 @@
+{:addon/id           "hive.shape.python"
+ :addon/kind         :addon
+ :addon/type         :native
+ :addon/init-ns      "hive-shape-python.python-init"
+ :addon/init-fn      "addon-ctor"
+ :addon/dependencies #{"hive.shape"}
+ :addon/requires-capabilities #{:shape/lang-tiers}
+ :addon/capabilities #{:shape/lang-tier :health-reporting}
+ :addon/description  "The Python language tier: a form vocabulary derived by reflection over CPython's own `ast` module, malli value objects, and a renderer verified against CPython's parser, registered into hive-shape's tier registry, sourced from hive-shape-python"
+ ;; The manifest enum is :beta | :dormant | :experimental | :stable.
+ :addon/maturity :experimental
+ :addon/trust-class :foss}

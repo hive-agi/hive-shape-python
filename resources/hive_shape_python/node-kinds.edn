@@ -1,0 +1,141 @@
+{:python "3.14.7"
+ :count 132
+ ;; DERIVED by reflection over the running interpreter's ast module.
+ ;; Regenerate with dev/pyast/census.py; never hand-edit.
+ ;; Kind names are STRINGS: `match_case` and `expr_context` are class
+ ;; names CPython chose, and kebab-casing them would invent classes.
+ :sums #{"alias" "arg" "arguments" "boolop" "cmpop" "comprehension" "excepthandler" "expr" "expr_context" "keyword" "match_case" "mod" "operator" "pattern" "slice" "stmt" "type_ignore" "type_param" "unaryop" "withitem"}
+ :kinds [
+         {:name "Add" :base "operator" :positioned false :fields []}
+         {:name "And" :base "boolop" :positioned false :fields []}
+         {:name "AnnAssign" :base "stmt" :positioned true :fields ["target" "annotation" "value" "simple"]}
+         {:name "Assert" :base "stmt" :positioned true :fields ["test" "msg"]}
+         {:name "Assign" :base "stmt" :positioned true :fields ["targets" "value" "type_comment"]}
+         {:name "AsyncFor" :base "stmt" :positioned true :fields ["target" "iter" "body" "orelse" "type_comment"]}
+         {:name "AsyncFunctionDef" :base "stmt" :positioned true :fields ["name" "args" "body" "decorator_list" "returns" "type_comment" "type_params"]}
+         {:name "AsyncWith" :base "stmt" :positioned true :fields ["items" "body" "type_comment"]}
+         {:name "Attribute" :base "expr" :positioned true :fields ["value" "attr" "ctx"]}
+         {:name "AugAssign" :base "stmt" :positioned true :fields ["target" "op" "value"]}
+         {:name "AugLoad" :base "expr_context" :positioned false :fields []}
+         {:name "AugStore" :base "expr_context" :positioned false :fields []}
+         {:name "Await" :base "expr" :positioned true :fields ["value"]}
+         {:name "BinOp" :base "expr" :positioned true :fields ["left" "op" "right"]}
+         {:name "BitAnd" :base "operator" :positioned false :fields []}
+         {:name "BitOr" :base "operator" :positioned false :fields []}
+         {:name "BitXor" :base "operator" :positioned false :fields []}
+         {:name "BoolOp" :base "expr" :positioned true :fields ["op" "values"]}
+         {:name "Break" :base "stmt" :positioned true :fields []}
+         {:name "Call" :base "expr" :positioned true :fields ["func" "args" "keywords"]}
+         {:name "ClassDef" :base "stmt" :positioned true :fields ["name" "bases" "keywords" "body" "decorator_list" "type_params"]}
+         {:name "Compare" :base "expr" :positioned true :fields ["left" "ops" "comparators"]}
+         {:name "Constant" :base "expr" :positioned true :fields ["value" "kind"]}
+         {:name "Continue" :base "stmt" :positioned true :fields []}
+         {:name "Del" :base "expr_context" :positioned false :fields []}
+         {:name "Delete" :base "stmt" :positioned true :fields ["targets"]}
+         {:name "Dict" :base "expr" :positioned true :fields ["keys" "values"]}
+         {:name "DictComp" :base "expr" :positioned true :fields ["key" "value" "generators"]}
+         {:name "Div" :base "operator" :positioned false :fields []}
+         {:name "Eq" :base "cmpop" :positioned false :fields []}
+         {:name "ExceptHandler" :base "excepthandler" :positioned true :fields ["type" "name" "body"]}
+         {:name "Expr" :base "stmt" :positioned true :fields ["value"]}
+         {:name "Expression" :base "mod" :positioned false :fields ["body"]}
+         {:name "ExtSlice" :base "slice" :positioned false :fields []}
+         {:name "FloorDiv" :base "operator" :positioned false :fields []}
+         {:name "For" :base "stmt" :positioned true :fields ["target" "iter" "body" "orelse" "type_comment"]}
+         {:name "FormattedValue" :base "expr" :positioned true :fields ["value" "conversion" "format_spec"]}
+         {:name "FunctionDef" :base "stmt" :positioned true :fields ["name" "args" "body" "decorator_list" "returns" "type_comment" "type_params"]}
+         {:name "FunctionType" :base "mod" :positioned false :fields ["argtypes" "returns"]}
+         {:name "GeneratorExp" :base "expr" :positioned true :fields ["elt" "generators"]}
+         {:name "Global" :base "stmt" :positioned true :fields ["names"]}
+         {:name "Gt" :base "cmpop" :positioned false :fields []}
+         {:name "GtE" :base "cmpop" :positioned false :fields []}
+         {:name "If" :base "stmt" :positioned true :fields ["test" "body" "orelse"]}
+         {:name "IfExp" :base "expr" :positioned true :fields ["test" "body" "orelse"]}
+         {:name "Import" :base "stmt" :positioned true :fields ["names"]}
+         {:name "ImportFrom" :base "stmt" :positioned true :fields ["module" "names" "level"]}
+         {:name "In" :base "cmpop" :positioned false :fields []}
+         {:name "Index" :base "slice" :positioned false :fields []}
+         {:name "Interactive" :base "mod" :positioned false :fields ["body"]}
+         {:name "Interpolation" :base "expr" :positioned true :fields ["value" "str" "conversion" "format_spec"]}
+         {:name "Invert" :base "unaryop" :positioned false :fields []}
+         {:name "Is" :base "cmpop" :positioned false :fields []}
+         {:name "IsNot" :base "cmpop" :positioned false :fields []}
+         {:name "JoinedStr" :base "expr" :positioned true :fields ["values"]}
+         {:name "LShift" :base "operator" :positioned false :fields []}
+         {:name "Lambda" :base "expr" :positioned true :fields ["args" "body"]}
+         {:name "List" :base "expr" :positioned true :fields ["elts" "ctx"]}
+         {:name "ListComp" :base "expr" :positioned true :fields ["elt" "generators"]}
+         {:name "Load" :base "expr_context" :positioned false :fields []}
+         {:name "Lt" :base "cmpop" :positioned false :fields []}
+         {:name "LtE" :base "cmpop" :positioned false :fields []}
+         {:name "MatMult" :base "operator" :positioned false :fields []}
+         {:name "Match" :base "stmt" :positioned true :fields ["subject" "cases"]}
+         {:name "MatchAs" :base "pattern" :positioned true :fields ["pattern" "name"]}
+         {:name "MatchClass" :base "pattern" :positioned true :fields ["cls" "patterns" "kwd_attrs" "kwd_patterns"]}
+         {:name "MatchMapping" :base "pattern" :positioned true :fields ["keys" "patterns" "rest"]}
+         {:name "MatchOr" :base "pattern" :positioned true :fields ["patterns"]}
+         {:name "MatchSequence" :base "pattern" :positioned true :fields ["patterns"]}
+         {:name "MatchSingleton" :base "pattern" :positioned true :fields ["value"]}
+         {:name "MatchStar" :base "pattern" :positioned true :fields ["name"]}
+         {:name "MatchValue" :base "pattern" :positioned true :fields ["value"]}
+         {:name "Mod" :base "operator" :positioned false :fields []}
+         {:name "Module" :base "mod" :positioned false :fields ["body" "type_ignores"]}
+         {:name "Mult" :base "operator" :positioned false :fields []}
+         {:name "Name" :base "expr" :positioned true :fields ["id" "ctx"]}
+         {:name "NamedExpr" :base "expr" :positioned true :fields ["target" "value"]}
+         {:name "Nonlocal" :base "stmt" :positioned true :fields ["names"]}
+         {:name "Not" :base "unaryop" :positioned false :fields []}
+         {:name "NotEq" :base "cmpop" :positioned false :fields []}
+         {:name "NotIn" :base "cmpop" :positioned false :fields []}
+         {:name "Or" :base "boolop" :positioned false :fields []}
+         {:name "Param" :base "expr_context" :positioned false :fields []}
+         {:name "ParamSpec" :base "type_param" :positioned true :fields ["name" "default_value"]}
+         {:name "Pass" :base "stmt" :positioned true :fields []}
+         {:name "Pow" :base "operator" :positioned false :fields []}
+         {:name "RShift" :base "operator" :positioned false :fields []}
+         {:name "Raise" :base "stmt" :positioned true :fields ["exc" "cause"]}
+         {:name "Return" :base "stmt" :positioned true :fields ["value"]}
+         {:name "Set" :base "expr" :positioned true :fields ["elts"]}
+         {:name "SetComp" :base "expr" :positioned true :fields ["elt" "generators"]}
+         {:name "Slice" :base "expr" :positioned true :fields ["lower" "upper" "step"]}
+         {:name "Starred" :base "expr" :positioned true :fields ["value" "ctx"]}
+         {:name "Store" :base "expr_context" :positioned false :fields []}
+         {:name "Sub" :base "operator" :positioned false :fields []}
+         {:name "Subscript" :base "expr" :positioned true :fields ["value" "slice" "ctx"]}
+         {:name "Suite" :base "mod" :positioned false :fields []}
+         {:name "TemplateStr" :base "expr" :positioned true :fields ["values"]}
+         {:name "Try" :base "stmt" :positioned true :fields ["body" "handlers" "orelse" "finalbody"]}
+         {:name "TryStar" :base "stmt" :positioned true :fields ["body" "handlers" "orelse" "finalbody"]}
+         {:name "Tuple" :base "expr" :positioned true :fields ["elts" "ctx"]}
+         {:name "TypeAlias" :base "stmt" :positioned true :fields ["name" "type_params" "value"]}
+         {:name "TypeIgnore" :base "type_ignore" :positioned false :fields ["lineno" "tag"]}
+         {:name "TypeVar" :base "type_param" :positioned true :fields ["name" "bound" "default_value"]}
+         {:name "TypeVarTuple" :base "type_param" :positioned true :fields ["name" "default_value"]}
+         {:name "UAdd" :base "unaryop" :positioned false :fields []}
+         {:name "USub" :base "unaryop" :positioned false :fields []}
+         {:name "UnaryOp" :base "expr" :positioned true :fields ["op" "operand"]}
+         {:name "While" :base "stmt" :positioned true :fields ["test" "body" "orelse"]}
+         {:name "With" :base "stmt" :positioned true :fields ["items" "body" "type_comment"]}
+         {:name "Yield" :base "expr" :positioned true :fields ["value"]}
+         {:name "YieldFrom" :base "expr" :positioned true :fields ["value"]}
+         {:name "alias" :base "AST" :positioned true :fields ["name" "asname"]}
+         {:name "arg" :base "AST" :positioned true :fields ["arg" "annotation" "type_comment"]}
+         {:name "arguments" :base "AST" :positioned false :fields ["posonlyargs" "args" "vararg" "kwonlyargs" "kw_defaults" "kwarg" "defaults"]}
+         {:name "boolop" :base "AST" :positioned false :fields []}
+         {:name "cmpop" :base "AST" :positioned false :fields []}
+         {:name "comprehension" :base "AST" :positioned false :fields ["target" "iter" "ifs" "is_async"]}
+         {:name "excepthandler" :base "AST" :positioned true :fields []}
+         {:name "expr" :base "AST" :positioned true :fields []}
+         {:name "expr_context" :base "AST" :positioned false :fields []}
+         {:name "keyword" :base "AST" :positioned true :fields ["arg" "value"]}
+         {:name "match_case" :base "AST" :positioned false :fields ["pattern" "guard" "body"]}
+         {:name "mod" :base "AST" :positioned false :fields []}
+         {:name "operator" :base "AST" :positioned false :fields []}
+         {:name "pattern" :base "AST" :positioned true :fields []}
+         {:name "slice" :base "AST" :positioned false :fields []}
+         {:name "stmt" :base "AST" :positioned true :fields []}
+         {:name "type_ignore" :base "AST" :positioned false :fields []}
+         {:name "type_param" :base "AST" :positioned true :fields []}
+         {:name "unaryop" :base "AST" :positioned false :fields []}
+         {:name "withitem" :base "AST" :positioned false :fields ["context_expr" "optional_vars"]}
+        ]}

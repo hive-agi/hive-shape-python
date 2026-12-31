@@ -1,0 +1,7 @@
+{:project-id "hive-shape-python"
+ :parent "hive"
+ :description "The Python half of the shape substrate: Python-as-data. Form vocabulary derived by reflection over CPython's own `ast` module, malli value objects, and a renderer whose oracle is CPython's parser rather than a third-party formatter. Leaf lib: depends on hive-shape, never on hive-carto."
+ :language :clojure
+ :type :library
+ :tags ["hive-shape" "python" "polyglot" "emit" "codegen" "leaf-lib"]
+ :carto {:source-roots ["dev" "resources" "src" "src-libpython" "test"]}}

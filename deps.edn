@@ -1,0 +1,43 @@
+{:paths ["src" "resources"]
+
+
+ ;; Leaf lib: pure :mvn deps. hive-shape-python depends DOWN on hive-shape and
+ ;; has no dependency on hive-carto, so the cold suite resolves with no local
+ ;; override. The CPython bridge is a subprocess over the stdlib `ast` module,
+ ;; so it adds no dependency either; libpython-clj is an OPTIONAL adapter and
+ ;; lives in the :libpython alias, never in :deps.
+ :deps {org.clojure/clojure {:mvn/version "1.12.8"}
+
+        ;; malli, the value-object layer. Every node in the Python form
+        ;; vocabulary is a schema first.
+        metosin/malli {:mvn/version "0.20.4"}
+
+        ;; JSON is the bridge wire format: the helper is stdlib-only Python and
+        ;; `json` is the one serializer both sides already have.
+        org.clojure/data.json {:mvn/version "2.5.2"}
+
+        io.github.hive-agi/hive-shape {:mvn/version "0.6.1"}
+        io.github.hive-agi/hive-addon {:mvn/version "1.1.16"}}
+
+ :aliases
+ {:test {:extra-paths ["test"]
+         :extra-deps {io.github.cognitect-labs/test-runner
+                      {:git/tag "v0.5.1" :git/sha "dfb30dd"}
+                      org.clojure/test.check {:mvn/version "1.1.3"}
+                      io.github.hive-agi/hive-test {:mvn/version "0.6.3"}
+                      io.github.hive-agi/hive-schemas {:mvn/version "0.2.6"}
+                      com.gfredericks/test.chuck {:mvn/version "0.2.15"}}
+         :main-opts ["-m" "cognitect.test-runner"]
+         :exec-fn cognitect.test-runner.api/test}
+
+  ;; The in-process CPython adapter. OPTIONAL by construction: the subprocess
+  ;; adapter answers everything this one does, so a cold clone never needs it.
+  :libpython {:extra-deps {clj-python/libpython-clj {:mvn/version "2.026"}}
+              :extra-paths ["src-libpython"]}
+
+  ;; Blanks a preceding alias's :main-opts so a file or -e actually runs.
+  ;; Name it LAST: clojure -M:test:no-runner -e "..."
+  :no-runner {:main-opts []}
+
+  :build {:deps {io.github.hive-agi/hive-build {:mvn/version "0.3.7"}}
+          :ns-default hive-build.api}}}
