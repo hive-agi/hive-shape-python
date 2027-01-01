@@ -1,5 +1,14 @@
 # hive-shape-python
 
+<!-- hive-badges -->
+
+[![Clojars Project](https://img.shields.io/clojars/v/io.github.hive-agi/hive-shape-python.svg)](https://clojars.org/io.github.hive-agi/hive-shape-python)
+[![cljdoc](https://cljdoc.org/badge/io.github.hive-agi/hive-shape-python)](https://cljdoc.org/d/io.github.hive-agi/hive-shape-python/CURRENT)
+[![CI](https://github.com/hive-agi/hive-shape-python/actions/workflows/staging-gate.yml/badge.svg)](https://github.com/hive-agi/hive-shape-python/actions/workflows/staging-gate.yml)
+[![License: MIT + No Capture License 1.1](https://img.shields.io/badge/License-MITNC--1.1-blue.svg)](https://github.com/the-shop/mitnc/blob/v1.1/LICENSE)
+
+<!-- /hive-badges -->
+
 The Python half of the shape substrate: **Python as data**.
 
 A `LangTier` for [hive-shape](https://github.com/hive-agi/hive-shape),
